@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ifra Fatima | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#fdf8f3;
+  --cream2:#f9f1e9;
+  --rose:#c9897a;
+  --rose-light:#eedbd7;
+  --rose-deep:#a86656;
+  --text:#1c1410;
+  --text-muted:#7a6a62;
+  --text-soft:#b09a92;
+  --gold:#c9a96e;
+  --white:#fffcfa;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;cursor:none}
+.serif{font-family:'Cormorant Garamond',serif}
+
+/* Custom cursor */
+.cursor{position:fixed;width:8px;height:8px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.15s ease,opacity 0.15s ease;transform:translate(-50%,-50%)}
+.cursor-follower{position:fixed;width:32px;height:32px;border:1px solid var(--rose);border-radius:50%;pointer-events:none;z-index:9998;transition:transform 0.35s ease,opacity 0.2s ease;transform:translate(-50%,-50%);opacity:0.5}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(253,248,243,0.85);backdrop-filter:blur(16px);border-bottom:0.5px solid var(--rose-light)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;letter-spacing:0.04em;color:var(--text)}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color 0.3s}
+.nav-links a:hover{color:var(--rose-deep)}
+.nav-cta{background:var(--text);color:var(--cream)!important;padding:0.65rem 1.5rem;border-radius:2rem;font-size:0.72rem!important;letter-spacing:0.12em!important;transition:background 0.3s!important}
+.nav-cta:hover{background:var(--rose-deep)!important;color:var(--cream)!important}
+
+/* Hero */
+#hero{min-height:100vh;padding:9rem 4rem 5rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:22vw;font-weight:300;color:var(--rose-light);opacity:0.4;white-space:nowrap;pointer-events:none;z-index:0;letter-spacing:-0.03em}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.hero-tag{font-size:0.72rem;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:var(--rose);margin-bottom:2rem;display:flex;align-items:center;gap:1rem}
+.hero-tag::before{content:'';display:inline-block;width:2rem;height:1px;background:var(--rose)}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:5.5rem;font-weight:300;line-height:0.95;letter-spacing:-0.02em;margin-bottom:3rem;color:var(--text)}
+.hero-h1 em{font-style:italic;color:var(--rose-deep)}
+.hero-h1 .outline{-webkit-text-stroke:1px var(--text);color:transparent}
+.hero-desc{font-size:1rem;font-weight:300;line-height:1.8;color:var(--text-muted);max-width:520px;margin-bottom:3rem}
+.hero-desc strong{font-weight:500;color:var(--text)}
+.hero-actions{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--text);color:var(--cream);padding:1rem 2.5rem;border-radius:3rem;font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s}
+.btn-primary:hover{background:var(--rose-deep);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--rose);color:var(--rose-deep);padding:1rem 2.5rem;border-radius:3rem;font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s}
+.btn-outline:hover{background:var(--rose-light);transform:translateY(-2px)}
+.hero-social{display:flex;gap:1rem;align-items:center;margin-left:auto}
+.hero-social a{font-size:0.7rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-soft);text-decoration:none;transition:color 0.3s}
+.hero-social a:hover{color:var(--rose)}
+.scroll-indicator{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem}
+.scroll-text{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-soft)}
+.scroll-line{width:1px;height:3rem;background:linear-gradient(to bottom,var(--rose),transparent);animation:scrollAnim 1.8s ease-in-out infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Section commons */
+section{padding:7rem 4rem}
+.section-label{font-size:0.68rem;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:var(--rose);margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.section-label::before{content:'';display:inline-block;width:1.5rem;height:1px;background:var(--rose)}
+.section-h2{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;line-height:1.1;color:var(--text);margin-bottom:4rem}
+.section-h2 em{font-style:italic;color:var(--rose-deep)}
+
+/* About */
+#about{background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-visual{position:relative}
+.about-card{background:var(--cream2);border-radius:2rem;padding:3rem;border:0.5px solid var(--rose-light);position:relative;overflow:hidden}
+.about-card::before{content:'IF';position:absolute;bottom:-1rem;right:-1rem;font-family:'Cormorant Garamond',serif;font-size:8rem;font-weight:300;color:var(--rose-light);line-height:1;pointer-events:none}
+.about-initials{width:5rem;height:5rem;background:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--white);margin-bottom:1.5rem}
+.about-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;margin-bottom:0.3rem}
+.about-role{font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose);margin-bottom:1.5rem}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.stat{background:var(--white);border-radius:1rem;padding:1.2rem;text-align:center;border:0.5px solid var(--rose-light)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--rose-deep);display:block}
+.stat-label{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-soft);display:block;margin-top:0.2rem}
+.about-text{font-size:1rem;line-height:1.9;color:var(--text-muted);font-weight:300}
+.about-text p{margin-bottom:1.5rem}
+.about-text strong{font-weight:500;color:var(--text)}
+
+/* Skills */
+#skills{background:var(--cream)}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.skill-category{background:var(--white);border-radius:1.5rem;padding:2rem;border:0.5px solid var(--rose-light);transition:all 0.4s}
+.skill-category:hover{border-color:var(--rose);transform:translateY(-4px)}
+.skill-cat-icon{width:2.5rem;height:2.5rem;background:var(--rose-light);border-radius:0.75rem;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.skill-cat-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:1rem;color:var(--text)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.skill-tag{background:var(--cream2);color:var(--text-muted);font-size:0.72rem;font-weight:500;padding:0.4rem 0.9rem;border-radius:2rem;border:0.5px solid var(--rose-light);letter-spacing:0.05em;transition:all 0.3s}
+.skill-tag:hover{background:var(--rose-light);color:var(--rose-deep);border-color:var(--rose)}
+
+/* Projects */
+#projects{background:var(--text)}
+#projects .section-label{color:var(--rose-light)}
+#projects .section-label::before{background:var(--rose-light)}
+#projects .section-h2{color:var(--cream)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.proj-card{background:rgba(255,252,250,0.05);border:0.5px solid rgba(201,137,122,0.2);border-radius:1.5rem;padding:2.5rem;transition:all 0.4s;position:relative;overflow:hidden;cursor:pointer}
+.proj-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,137,122,0.08),transparent);opacity:0;transition:opacity 0.4s}
+.proj-card:hover::before{opacity:1}
+.proj-card:hover{border-color:var(--rose);transform:translateY(-6px)}
+.proj-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:rgba(201,137,122,0.2);line-height:1;margin-bottom:1.5rem;transition:color 0.4s}
+.proj-card:hover .proj-num{color:rgba(201,137,122,0.5)}
+.proj-tag{font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--rose);margin-bottom:0.75rem}
+.proj-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--cream);margin-bottom:1rem;line-height:1.2}
+.proj-desc{font-size:0.85rem;font-weight:300;line-height:1.7;color:rgba(253,248,243,0.55);margin-bottom:1.5rem}
+.proj-tech{display:flex;flex-wrap:wrap;gap:0.4rem}
+.proj-tech span{font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(201,137,122,0.8);border:0.5px solid rgba(201,137,122,0.25);padding:0.3rem 0.7rem;border-radius:2rem}
+.proj-arrow{position:absolute;bottom:2rem;right:2rem;width:2.5rem;height:2.5rem;border:0.5px solid rgba(201,137,122,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--rose);opacity:0;transform:translateX(-8px);transition:all 0.4s}
+.proj-card:hover .proj-arrow{opacity:1;transform:translateX(0)}
+
+/* Contact */
+#contact{background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-info{padding-top:1rem}
+.contact-desc{font-size:1rem;font-weight:300;line-height:1.9;color:var(--text-muted);margin-bottom:3rem}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link-item{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;background:var(--cream);border:0.5px solid var(--rose-light);border-radius:1rem;text-decoration:none;transition:all 0.3s}
+.contact-link-item:hover{border-color:var(--rose);background:var(--rose-light);transform:translateX(4px)}
+.contact-link-dot{width:2.5rem;height:2.5rem;background:var(--rose-light);border-radius:0.6rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.3s}
+.contact-link-item:hover .contact-link-dot{background:var(--rose)}
+.contact-link-label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-soft)}
+.contact-link-value{font-size:0.88rem;font-weight:500;color:var(--text)}
+
+/* Contact form */
+.contact-form{background:var(--cream);border:0.5px solid var(--rose-light);border-radius:2rem;padding:3rem}
+.form-group{margin-bottom:1.5rem}
+.form-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:0.6rem;font-weight:500}
+.form-input,.form-textarea{width:100%;background:var(--white);border:0.5px solid var(--rose-light);border-radius:0.75rem;padding:0.9rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text);transition:border-color 0.3s,box-shadow 0.3s;outline:none;resize:none}
+.form-input:focus,.form-textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,137,122,0.12)}
+.form-textarea{height:130px;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-submit{width:100%;background:var(--text);color:var(--cream);padding:1.1rem;border-radius:3rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:none;transition:all 0.3s;margin-top:0.5rem}
+.btn-submit:hover{background:var(--rose-deep)}
+.form-success{display:none;text-align:center;padding:2rem 0;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--rose-deep)}
+
+/* Footer */
+footer{background:var(--cream2);padding:4rem;display:flex;justify-content:space-between;align-items:center;border-top:0.5px solid var(--rose-light)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600}
+.footer-copy{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-soft)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-soft);text-decoration:none;transition:color 0.3s}
+.footer-links a:hover{color:var(--rose)}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+/* Mobile menu */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all 0.3s}
+
+/* Tooltip */
+.tooltip{position:fixed;background:var(--text);color:var(--cream);font-size:0.7rem;font-weight:500;letter-spacing:0.1em;padding:0.4rem 0.9rem;border-radius:2rem;pointer-events:none;z-index:9997;opacity:0;transition:opacity 0.2s;white-space:nowrap}
+
+@media(max-width:900px){
+  nav{padding:1.2rem 2rem}
+  .hamburger{display:flex}
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--cream);flex-direction:column;justify-content:center;align-items:center;gap:2.5rem;z-index:99}
+  .nav-links.open{display:flex}
+  #hero{padding:8rem 2rem 4rem}
+  .hero-h1{font-size:3rem}
+  .hero-bg-text{font-size:28vw}
+  section{padding:5rem 2rem}
+  #about,#contact{grid-template-columns:1fr;gap:3rem}
+  .projects-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1.5rem;text-align:center;padding:2.5rem 2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<div class="tooltip" id="tooltip"></div>
+
+<nav id="navbar">
+  <div class="nav-logo">Ifra Fatima</div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <a href="https://drive.google.com/file/d/1BhgfmfLfJjg_xW9SYtAWKpBdM3eHX6ue/view?usp=sharing" target="_blank" class="nav-cta" onclick="closeMenu()">Resume ↗</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-text">IF</div>
+  <div class="hero-content">
+    <div class="hero-tag">Bachelor in Computer Science </div>
+    <h1 class="hero-h1">
+      Where <em>logic</em><br>meets <span class="outline">beauty.</span>
+    </h1>
+    <p class="hero-desc">I'm <strong>Ifra Fatima</strong> — a 5th semester CS student at Jinnah University for Women, bridging the gap between complex backend systems and human-centric design.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+      <div class="hero-social">
+        <a href="https://github.com/Ifra26" target="_blank">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/ifra-fatima-60719732a/" target="_blank">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-card">
+      <div class="about-initials">IF</div>
+      <div class="about-name serif">Ifra Fatima</div>
+      <div class="about-role">BS Computer Science · 5th Semester</div>
+      <div style="font-size:0.8rem;color:var(--text-soft);font-weight:300">Jinnah University for Women, Karachi</div>
+      <div class="about-stats">
+        <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Projects Built</span></div>
+        <div class="stat"><span class="stat-num">5th</span><span class="stat-label">Semester</span></div>
+        <div class="stat"><span class="stat-num">4+</span><span class="stat-label">Languages</span></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Curiosity</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="about-text reveal reveal-delay-1">
+    <div class="section-label">About Me</div>
+    <h2 class="section-h2">Passionate about <em>building</em> things that matter.</h2>
+    <p>My journey in Computer Science has taught me that the best technology is invisible — it simply works, elegantly and efficiently. I specialize in solving complex backend challenges while keeping the human experience at the center.</p>
+    <p>Currently exploring the intersection of <strong>artificial intelligence</strong> and <strong>full-stack architecture</strong>, I believe that every line of code tells a story. My creative background in design tools allows me to bridge both worlds.</p>
+    <p>When I'm not coding, I'm sketching interfaces, exploring design systems, or diving deep into data structures just for fun.</p>
+    <a href="https://drive.google.com/file/d/1BhgfmfLfJjg_xW9SYtAWKpBdM3eHX6ue/view?usp=sharing" target="_blank" class="btn-outline" style="display:inline-block;margin-top:1rem">Download Resume ↓</a>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label reveal">Skills & Expertise</div>
+  <h2 class="section-h2 reveal reveal-delay-1">What I bring to the <em>table.</em></h2>
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <div class="skill-cat-icon">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--rose)" stroke-width="2"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+      </div>
+      <div class="skill-cat-title">Programming Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Assembly</span>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+      </div>
+    </div>
+    <div class="skill-category reveal reveal-delay-1">
+      <div class="skill-cat-icon">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--rose)" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+      </div>
+      <div class="skill-cat-title">Core CS Concepts</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Data Structures</span>
+        <span class="skill-tag">Algorithms</span>
+        <span class="skill-tag">Networking</span>
+        <span class="skill-tag">Automata Theory</span>
+        <span class="skill-tag">OOP</span>
+      </div>
+    </div>
+    <div class="skill-category reveal reveal-delay-2">
+      <div class="skill-cat-icon">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--rose)" stroke-width="2"><path d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zm12 0a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+      </div>
+      <div class="skill-cat-title">Creative & Design</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Adobe Illustrator</span>
+        <span class="skill-tag">Photoshop</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">UI/UX</span>
+      </div>
+    </div>
+    <div class="skill-category reveal reveal-delay-3">
+      <div class="skill-cat-icon">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--rose)" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      </div>
+      <div class="skill-cat-title">Education</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Jinnah University for Women</span>
+        <span class="skill-tag">The Caspian College</span>
+        <span class="skill-tag">Karachi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label reveal">Selected Work</div>
+  <h2 class="section-h2 reveal reveal-delay-1">Projects I've <em>crafted.</em></h2>
+  <div class="projects-grid">
+    <div class="proj-card reveal" onclick="window.open('https://github.com/Ifra26/voice-ai-assistant.git','_blank')" data-tip="View on GitHub">
+      <div class="proj-num">01</div>
+      <div class="proj-tag">Automation · AI</div>
+      <h3 class="proj-title">Jarvis Voice AI Assistant</h3>
+      <p class="proj-desc">A Python-based virtual assistant utilizing speech recognition and automated modules to create a seamless, hands-free desktop experience.</p>
+      <div class="proj-tech"><span>Python</span><span>Speech Recognition</span><span>GUI</span></div>
+      <div class="proj-arrow">→</div>
+    </div>
+    <div class="proj-card reveal reveal-delay-1" onclick="window.open('https://github.com/Ifra26','_blank')" data-tip="View on GitHub">
+      <div class="proj-num">02</div>
+      <div class="proj-tag">Logic · Data Structures</div>
+      <h3 class="proj-title">Matching Game</h3>
+      <p class="proj-desc">A gamified approach to understanding Data Structures, focusing on algorithmic efficiency, pattern recognition, and interactive learning.</p>
+      <div class="proj-tech"><span>Algorithms</span><span>DSA</span><span>Logic</span></div>
+      <div class="proj-arrow">→</div>
+    </div>
+    <div class="proj-card reveal reveal-delay-2" onclick="window.open('https://github.com/Ifra26/Wardrobe-Whimsy.git','_blank')" data-tip="View on GitHub">
+      <div class="proj-num">03</div>
+      <div class="proj-tag">Full Stack · E-Commerce</div>
+      <h3 class="proj-title">Wardrobe Whimsy</h3>
+      <p class="proj-desc">A premium e-commerce platform for clothing and handbags, featuring a robust database for inventory management and seamless user experience.</p>
+      <div class="proj-tech"><span>Database</span><span>Web Dev</span><span>Full Stack</span></div>
+      <div class="proj-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-info reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-h2">Let's create something <em>beautiful</em> together.</h2>
+    <p class="contact-desc">I'm always open to exciting opportunities, collaborations, or just a friendly conversation about technology and design. Reach out — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ifra.fatima149@gmail.com" target="_blank" class="contact-link-item">
+        <div class="contact-link-dot">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="var(--rose-deep)" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">ifra.fatima149@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/ifra-fatima-60719732a/" target="_blank" class="contact-link-item">
+        <div class="contact-link-dot">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="var(--rose-deep)" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">Ifra Fatima</div>
+        </div>
+      </a>
+      <a href="https://github.com/Ifra26" target="_blank" class="contact-link-item">
+        <div class="contact-link-dot">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="var(--rose-deep)" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        </div>
+        <div>
+          <div class="contact-link-label">GitHub</div>
+          <div class="contact-link-value">Ifra26</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="reveal reveal-delay-1">
+    <div class="contact-form">
+      <div id="formContent">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fname">First Name</label>
+            <input class="form-input" id="fname" type="text" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="femail">Email</label>
+            <input class="form-input" id="femail" type="email" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fsubject">Subject</label>
+          <input class="form-input" id="fsubject" type="text" placeholder="What's on your mind?">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fmessage">Message</label>
+          <textarea class="form-textarea" id="fmessage" placeholder="Tell me about your project or idea..."></textarea>
+        </div>
+        <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">Send Message →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div style="font-size:2rem;margin-bottom:0.5rem">✦</div>
+        Message sent beautifully!<br>
+        <span style="font-size:0.85rem;font-family:'DM Sans',sans-serif;color:var(--text-soft);font-weight:300">I'll get back to you soon.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo serif">Ifra Fatima</div>
+  <div class="footer-copy">© 2026 · Karachi, Pakistan</div>
+  <div class="footer-links">
+    <a href="https://github.com/Ifra26" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/ifra-fatima-60719732a/" target="_blank">LinkedIn</a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ifra.fatima149@gmail.com" target="_blank">Email</a>
+  </div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursorFollower');
+const tooltip = document.getElementById('tooltip');
+let mx = 0, my = 0, fx = 0, fy = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx+'px'; cursor.style.top = my+'px';
+  const el = e.target.closest('[data-tip]');
+  if(el){
+    tooltip.style.opacity='1';
+    tooltip.style.left=(mx+20)+'px';
+    tooltip.style.top=(my-10)+'px';
+    tooltip.textContent=el.dataset.tip;
+  } else {
+    tooltip.style.opacity='0';
+  }
+});
+
+document.addEventListener('mousedown',()=>{cursor.style.transform='translate(-50%,-50%) scale(0.6)'});
+document.addEventListener('mouseup',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)'});
+
+(function animFollower(){
+  fx += (mx-fx)*0.12; fy += (my-fy)*0.12;
+  follower.style.left=fx+'px'; follower.style.top=fy+'px';
+  requestAnimationFrame(animFollower);
+})();
+
+document.querySelectorAll('a,button,.proj-card,.skill-category,.contact-link-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(2)';
+    cursor.style.background='transparent';
+    cursor.style.border='1px solid var(--rose)';
+    follower.style.opacity='0';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    cursor.style.background='var(--rose)';
+    cursor.style.border='none';
+    follower.style.opacity='0.5';
+  });
+});
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+function closeMenu(){navLinks.classList.remove('open')}
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+function handleSubmit(){
+  const name=document.getElementById('fname').value.trim();
+  const email=document.getElementById('femail').value.trim();
+  const msg=document.getElementById('fmessage').value.trim();
+  if(!name||!email||!msg){
+    document.getElementById('fsubject').style.borderColor='var(--rose-deep)';
+    setTimeout(()=>document.getElementById('fsubject').style.borderColor='',2000);
+    return;
+  }
+  const subject=document.getElementById('fsubject').value||'Portfolio Contact';
+  const body=`Hi Ifra,%0A%0AMy name is ${encodeURIComponent(name)}.%0A%0A${encodeURIComponent(msg)}%0A%0ABest,%0A${encodeURIComponent(name)}`;
+  window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=ifra.fatima149@gmail.com&su=${encodeURIComponent(subject)}&body=${body}`,'_blank');
+  document.getElementById('formContent').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+  setTimeout(()=>{
+    document.getElementById('formContent').style.display='block';
+    document.getElementById('formSuccess').style.display='none';
+    document.getElementById('fname').value='';
+    document.getElementById('femail').value='';
+    document.getElementById('fsubject').value='';
+    document.getElementById('fmessage').value='';
+  },4000);
+}
+
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  nav.style.boxShadow=window.scrollY>50?'0 4px 30px rgba(201,137,122,0.08)':'none';
+});
+</script>
+</body>
+</html>
